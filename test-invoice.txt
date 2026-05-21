@@ -1,0 +1,5 @@
+﻿Invoice #1234
+Vendor: Test Corp
+Date: 2024-01-15
+Total: .99
+Item: Widget x2 @ .99

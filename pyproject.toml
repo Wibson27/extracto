@@ -1,0 +1,63 @@
+[project]
+name = "extracto"
+version = "0.1.0"
+description = "LLM-powered invoice extraction with evaluation suite"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "sqlalchemy[asyncio]>=2.0.36",
+    "alembic>=1.14",
+    "asyncpg>=0.30",
+    "psycopg[binary]>=3.2",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "redis>=5.2",
+    "celery>=5.4",
+    "instructor>=1.7",
+    "anthropic>=0.42",
+    "openai>=1.60",
+    "pymupdf>=1.24",
+    "pytesseract>=0.3",
+    "pillow>=11.0",
+    "httpx>=0.28",
+    "structlog>=24.4",
+    "orjson>=3.10",
+    "click>=8.1",
+    "python-multipart>=0.0.9",
+    "minio>=7.2",
+    "langfuse>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "pytest-cov>=6.0",
+    "ruff>=0.8",
+    "httpx>=0.28",
+    "factory-boy>=3.3",
+]
+
+[project.scripts]
+extracto-api = "extracto.cli:run_api"
+extracto-worker = "extracto.cli:run_worker"
+
+[tool.setuptools.packages.find]
+include = ["extracto*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC", "SIM", "RET"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
